@@ -220,18 +220,7 @@ class FlashlightView extends WatchUi.View {
     }
 
     function contrastColor(bg as Number) as Number {
-        if (bg == 0xffffff) {
-            return Graphics.COLOR_BLACK;
-        } else if (bg == 0xcccccc) {
-            return Graphics.COLOR_BLACK;
-        } else if (bg == 0x999999) {
-            return Graphics.COLOR_WHITE;
-        } else if (bg == Graphics.COLOR_RED) {
-            return Graphics.COLOR_WHITE;
-        } else if (bg == Graphics.COLOR_BLACK) {
-            return Graphics.COLOR_WHITE;
-        }
-        return Graphics.COLOR_WHITE;
+        return ColorLogic.contrastColor(bg);
     }
 
     function _isFlashlightOn() as Boolean {

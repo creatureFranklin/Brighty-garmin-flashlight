@@ -1,1 +1,5 @@
 project.manifest = manifest.xml
+
+# Include the test/ directory in all builds.
+# (:test)-annotated functions are only active when building with --unit-test.
+base.sourcePath = source;test

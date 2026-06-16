@@ -207,42 +207,8 @@ class FlashingView extends WatchUi.View {
 
     // --- Mods ---
     function buildPattern(mode as Symbol) as Array<Array> {
-        // SOS = ... --- ...
-        // dot = 1u ON; gaps: element = 1u, letter = 3u, word = 7u (cycling the “SOS” word here)
-        if (mode == MODE_SOS) {
-            return [
-                // S: ...
-                [true, 1],
-                [false, 1],
-                [true, 1],
-                [false, 1],
-                [true, 1],
-                [false, 3],
-                // O: ---
-                [true, 3],
-                [false, 1],
-                [true, 3],
-                [false, 1],
-                [true, 3],
-                [false, 3],
-                // S: ...
-                [true, 1],
-                [false, 1],
-                [true, 1],
-                [false, 1],
-                [true, 1],
-                [false, 7], // gap between words before repeating
-            ];
-        }
-
-        // Default: simple strobe (1u ON / 1u OFF)
-        return [
-            [true, 1],
-            [false, 1],
-        ];
-    }
-
-    function setActiveColor(colorIndex as Number) as Void {
+        return ColorLogic.buildPattern(mode);
+    }    function setActiveColor(colorIndex as Number) as Void {
         _index = colorIndex;
         _color = _colors[_index];
         WatchUi.requestUpdate();
@@ -297,22 +263,7 @@ class FlashingView extends WatchUi.View {
     }
 
     function contrastColor(bg as Number) as Number {
-        if (bg == 0xffffff) {
-            return Graphics.COLOR_BLACK;
-        }
-        if (bg == 0xcccccc) {
-            return Graphics.COLOR_BLACK;
-        }
-        if (bg == 0x999999) {
-            return Graphics.COLOR_WHITE;
-        }
-        if (bg == Graphics.COLOR_RED) {
-            return Graphics.COLOR_WHITE;
-        }
-        if (bg == Graphics.COLOR_BLACK) {
-            return Graphics.COLOR_WHITE;
-        }
-        return Graphics.COLOR_WHITE;
+        return ColorLogic.contrastColor(bg);
     }
 
     function _isFlashlightOn() as Boolean {
