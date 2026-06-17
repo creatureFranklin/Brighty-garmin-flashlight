@@ -25,15 +25,22 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- N/A
+- add support for Garmin Edge devices (Edge 530/540/550/830/840/850, Edge 1030/1040/1050, Edge Explore 2, Edge MTB)
+- add support for additional watches (D2 Mach 2 / Mach 2 Pro, Fenix 8 Pro 47mm, Forerunner 70 / 170 / 170M, Instinct Crossover AMOLED, Venu 4 41mm / 45mm)
+- add a unit test suite (color logic, settings, utils) and extract a shared ColorLogic module for testability
 
 ### Changed
 
 - settings changes from Garmin Connect now apply without relaunching the app
+- detect touch vs button-only devices to position on-screen hints appropriately
+- read physical button availability defensively so touch-first devices fall back to touch hints
+- guard vibration and backlight APIs so devices without them (e.g. Edge) no longer attempt unsupported calls
+- on-screen back / menu buttons now dismiss the donation QR view on touch devices
 
 ### Fixed
 
 - fix a crash on launch affecting some touch devices (vivoactive 5, Venu 3, Descent G2)
+- prevent hint rendering edge cases from crashing the flashlight view
 
 ---
 
