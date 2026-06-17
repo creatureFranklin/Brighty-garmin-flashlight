@@ -25,6 +25,38 @@ module UiUtils {
     }
 
     /**
+     * Detect if the display is touch-capable.
+     * Used to choose hint placement: touch devices get tap-zone labels,
+     * button-only devices (e.g. Edge 530/540/550/MTB) get hints anchored
+     * next to the physical buttons.
+     */
+    function isTouch() as Boolean {
+        var s;
+        try {
+            s = System.getDeviceSettings();
+        } catch (e) {
+            s = null;
+        }
+        if (s != null && (s has :isTouchScreen)) {
+            return s.isTouchScreen;
+        }
+        // Unknown → assume touch so we keep the prior tap-zone behavior.
+        return true;
+    }
+
+    /**
+     * Draw a centered label at a fractional display position, where
+     * (0,0) is top-left and (1,1) is bottom-right.
+     */
+    function drawLabelFrac(dc as Gfx.Dc, text as String, fg as Gfx.ColorType, font as Gfx.FontDefinition, hFrac as Numeric, vFrac as Numeric) {
+        var x = dc.getWidth() * hFrac;
+        var y = dc.getHeight() * vFrac;
+
+        dc.setColor(fg, Gfx.COLOR_TRANSPARENT);
+        dc.drawText(x, y, font, text, Gfx.TEXT_JUSTIFY_CENTER | Gfx.TEXT_JUSTIFY_VCENTER);
+    }
+
+    /**
      * Draws a short arc along the edge plus an optional icon.
      * angleDeg = the central angle in degrees (0° is to the right, increases anticlockwise)
      */

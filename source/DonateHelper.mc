@@ -70,8 +70,27 @@ class BmcQrView extends Ui.View {
     }
 }
 
+// Behavior-aware delegate so the on-screen back (←) and menu (⋮) buttons
+// on touch devices (e.g. Edge) can dismiss the QR view. A plain InputDelegate
+// never receives these behavior callbacks, leaving the user stuck on the screen.
+class BmcQrDelegate extends Ui.BehaviorDelegate {
+    function initialize() {
+        Ui.BehaviorDelegate.initialize();
+    }
+
+    function onBack() as Lang.Boolean {
+        Ui.popView(Ui.SLIDE_RIGHT);
+        return true;
+    }
+
+    function onMenu() as Lang.Boolean {
+        Ui.popView(Ui.SLIDE_RIGHT);
+        return true;
+    }
+}
+
 class DonateHelper {
     function openBuyMeACoffee() {
-        Ui.pushView(new BmcQrView(), new Ui.InputDelegate(), Ui.SLIDE_LEFT);
+        Ui.pushView(new BmcQrView(), new BmcQrDelegate(), Ui.SLIDE_LEFT);
     }
 }
