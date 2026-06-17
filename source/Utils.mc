@@ -75,6 +75,12 @@ module Utils {
 
     // Function to turn on the backlight with a safe fallback
     function turnOnBacklight(maxPower as Float, level as Number) as Void {
+        // Some devices (e.g. lower-end Edge models) have no backlight API.
+        // Guard with `has` so the calls are only compiled in where supported.
+        if (!(Attention has :backlight)) {
+            return;
+        }
+
         // Prepare three brightness levels
         var intensityArray = [
             maxPower / 3.0, // low intensity (1/3 power)

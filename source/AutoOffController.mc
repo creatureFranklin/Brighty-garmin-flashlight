@@ -53,7 +53,10 @@ class AutoOffController {
             _applyColor.invoke(colors.size() - 1);
         }
 
-        if (_vibrateOnExp) {
+        // Edge and some other devices have no vibration motor, so the
+        // Attention vibrate API is absent there. Guard with `has` so the
+        // call is only compiled in for devices that actually support it.
+        if (_vibrateOnExp && (Attention has :vibrate)) {
             try {
                 Attention.vibrate([new Attention.VibeProfile(50, 1000)]);
             } catch (e) {}

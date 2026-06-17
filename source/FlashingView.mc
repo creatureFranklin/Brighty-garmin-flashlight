@@ -129,12 +129,24 @@ class FlashingView extends WatchUi.View {
         }
         // On rect displays
         if (showHintsFlag == true && UiUtils.isRound(dc) == false) {
-            if (canGoNext) {
-                UiUtils.drawLabelRect(dc, "+", fg, Graphics.FONT_LARGE, 0.25, 0);
-            }
-
-            if (canGoPrev) {
-                UiUtils.drawLabelRect(dc, "-", fg, Graphics.FONT_LARGE, 0.75, 0);
+            if (UiUtils.isTouch() == false) {
+                // Button-only rect device (Edge 530/540/550/MTB): anchor the
+                // hints next to the left-side nav buttons ("+"/KEY_UP at
+                // center-left, "-"/KEY_DOWN at bottom-left).
+                if (canGoNext) {
+                    UiUtils.drawLabelFrac(dc, "+", fg, Graphics.FONT_LARGE, 0.10, 0.50);
+                }
+                if (canGoPrev) {
+                    UiUtils.drawLabelFrac(dc, "-", fg, Graphics.FONT_LARGE, 0.10, 0.90);
+                }
+            } else {
+                // Touch rect device: top/bottom tap zones.
+                if (canGoNext) {
+                    UiUtils.drawLabelRect(dc, "+", fg, Graphics.FONT_LARGE, 0.25, 0);
+                }
+                if (canGoPrev) {
+                    UiUtils.drawLabelRect(dc, "-", fg, Graphics.FONT_LARGE, 0.75, 0);
+                }
             }
         }
     }
