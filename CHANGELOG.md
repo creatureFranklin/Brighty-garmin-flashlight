@@ -29,11 +29,11 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- N/A
+- settings changes from Garmin Connect now apply without relaunching the app
 
 ### Fixed
 
-- N/A
+- fix a crash on launch affecting some touch devices (vivoactive 5, Venu 3, Descent G2)
 
 ---
 

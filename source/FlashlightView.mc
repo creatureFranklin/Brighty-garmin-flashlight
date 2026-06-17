@@ -76,6 +76,10 @@ class FlashlightView extends WatchUi.View {
         var rOuter = (w < h ? w : h) / 2.0 - 8.0;
 
         // 3) hints
+        // Wrap hint drawing so any device-specific edge case degrades to
+        // "no hints" instead of crashing the whole view (the flashlight
+        // background fill above always renders).
+        try {
         var showHintsFlag = SettingsService.getHintsEnabled();
         // On round displays
         var last = _colors.size() - 1;
@@ -123,6 +127,9 @@ class FlashlightView extends WatchUi.View {
                     UiUtils.drawLabelRect(dc, "-", fg, Graphics.FONT_LARGE, 0.75, 0);
                 }
             }
+        }
+        } catch (e) {
+            // Hints are non-essential; never let them crash the view.
         }
     }
 

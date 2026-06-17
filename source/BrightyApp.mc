@@ -13,7 +13,8 @@ class BrightyApp extends Application.AppBase {
     function onStart(state) {}
 
     function getInitialView() {
-        var activeView = new FlashlightView();
+        // Assign the field (no `var`) so onSettingsChanged can resync the view.
+        activeView = new FlashlightView();
         var d = new BrightyDelegate(activeView);
         return [activeView, d];
     }
