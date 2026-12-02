@@ -17,6 +17,14 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- N/A
+
+---
+
+## [1.1.2] - 2026-12-02
+
+### Fixed
+
 - fix crashes on AMOLED devices with burn-in protection (e.g. vivoactive 5): the backlight is no longer held on with repeated calls there
 
 ---
