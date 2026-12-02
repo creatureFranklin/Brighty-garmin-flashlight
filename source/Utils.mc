@@ -73,11 +73,27 @@ module Utils {
         return -1;
     }
 
+    // True on AMOLED devices where Attention.backlight() throws if the display
+    // is held on too long (~1 min), see Toybox.Attention docs.
+    function hasBurnInProtection() as Boolean {
+        var s = System.getDeviceSettings();
+        return (s has :requiresBurnInProtection) && s.requiresBurnInProtection == true;
+    }
+
     // Function to turn on the backlight with a safe fallback
     function turnOnBacklight(maxPower as Float, level as Number) as Void {
         // Some devices (e.g. lower-end Edge models) have no backlight API.
         // Guard with `has` so the calls are only compiled in where supported.
         if (!(Attention has :backlight)) {
+            return;
+        }
+
+        // AMOLED devices with burn-in protection (e.g. vivoactive 5): a single
+        // plain on-request only; brightness levels and retries are skipped.
+        if (hasBurnInProtection()) {
+            try {
+                Attention.backlight(true);
+            } catch (e) {}
             return;
         }
 

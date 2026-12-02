@@ -12,6 +12,11 @@ class BacklightKeepAlive {
         }
 
         turnOnBacklightRespectingSettings();
+        // Holding the display on with repeated calls is not allowed on
+        // burn-in protected AMOLED devices (crashes on vivoactive 5).
+        if (Utils.hasBurnInProtection()) {
+            return;
+        }
         _timer = new Toybox.Timer.Timer();
         _timer.start(method(:_tick), BACKLIGHT_KEEPALIVE_MS, true);
     }

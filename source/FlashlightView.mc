@@ -151,7 +151,9 @@ class FlashlightView extends WatchUi.View {
             if (_backlightKA != null) {
                 _backlightKA.stop();
             }
-            Utils.turnOnBacklight(1.0, 0);
+            if (!Utils.hasBurnInProtection()) {
+                Utils.turnOnBacklight(1.0, 0); // dim back before exit
+            }
             System.exit();
         }
 
